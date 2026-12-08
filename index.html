@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battery Warranty Claims Dashboard</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f6f9;
+padding:20px;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+}
+
+h1{
+margin-bottom:20px;
+color:#333;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin-bottom:20px;
+}
+
+.card{
+padding:20px;
+border-radius:12px;
+color:white;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.card h2{
+font-size:30px;
+margin-bottom:5px;
+}
+
+.total{background:#007bff;}
+.new{background:#17a2b8;}
+.inspection{background:#ffc107;color:#222;}
+.approved{background:#28a745;}
+.rejected{background:#dc3545;}
+
+.controls{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+input,select{
+padding:10px;
+border:1px solid #ddd;
+border-radius:6px;
+min-width:220px;
+}
+
+table{
+width:100%;
+background:white;
+border-collapse:collapse;
+border-radius:10px;
+overflow:hidden;
+}
+
+th{
+background:#343a40;
+color:white;
+padding:12px;
+}
+
+td{
+padding:12px;
+border-bottom:1px solid #eee;
+text-align:center;
+}
+
+.badge{
+padding:6px 12px;
+border-radius:30px;
+font-size:12px;
+font-weight:bold;
+}
+
+.status-new{
+background:#17a2b8;
+color:white;
+}
+
+.status-inspection{
+background:#ffc107;
+color:black;
+}
+
+.status-approved{
+background:#28a745;
+color:white;
+}
+
+.status-rejected{
+background:#dc3545;
+color:white;
+}
+
+button{
+padding:8px 12px;
+border:none;
+border-radius:6px;
+background:#007bff;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+@media(max-width:768px){
+table{
+display:block;
+overflow-x:auto;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔋 Battery Warranty Claims Dashboard</h1>
+
+<div class="cards">
+
+<div class="card total">
+<h2 id="totalClaims">0</h2>
+<p>Total Claims</p>
+</div>
+
+<div class="card new">
+<h2 id="newClaims">0</h2>
+<p>New</p>
+</div>
+
+<div class="card inspection">
+<h2 id="inspectionClaims">0</h2>
+<p>Inspection</p>
+</div>
+
+<div class="card approved">
+<h2 id="approvedClaims">0</h2>
+<p>Approved</p>
+</div>
+
+<div class="card rejected">
+<h2 id="rejectedClaims">0</h2>
+<p>Rejected</p>
+</div>
+
+</div>
+
+<div class="controls">
+<input
+type="text"
+id="searchInput"
+placeholder="Search Claim No or Serial">
+
+<select id="statusFilter">
+<option value="All">All Status</option>
+<option value="New">New</option>
+<option value="Inspection">Inspection</option>
+<option value="Approved">Approved</option>
+<option value="Rejected">Rejected</option>
+</select>
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Claim No</th>
+<th>Serial</th>
+<th>Model</th>
+<th>City</th>
+<th>Date</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="claimsTable"></tbody>
+
+</
